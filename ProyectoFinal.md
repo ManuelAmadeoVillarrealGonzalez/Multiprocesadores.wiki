@@ -38,6 +38,12 @@ En este caso seleccionaremos la e2-medium la cual sus especificaciones son las s
 4 GB de memoria RAM
 10 GB de disco duro
 Sistema Operativo Debian GNU/Linux 11
+|Especificaciones| Maquina Virtual| Maquina Personal|
+|----------------| ------------- | ------------- |
+| Sistema Operativo|Debian GNU/Linux 11|Windows 10|
+| Nucleos|2|8|
+| Memoria RAM |4GB|16GB|
+| Almacenamiento|10GB|1Tb de HDD & 256GB de SSD|
 
 ![Instancia](https://user-images.githubusercontent.com/108592635/203185280-30777313-7048-4239-958c-3ff618dc0eea.JPG)
 
@@ -99,7 +105,6 @@ Como podemos observar en el servicio de google , la cantidad de de threads utili
 
 Y como podemos observar por las graficas obtenidas podemos verificar que esto es cierto, casi en todos las ejecucciones del codigo era de esperarse que los primeros threads fueran los que fueran a ser ejecutados por nuestro servicio en la nube. 
 
-
 ## Actividad1.4
 los threads son muy utiles cuando hablamos de programacion en paralelo ya que nos permite realizar varias tareas a la vez con la cantidad de threads disponibles , para que las tareas se realicen de manera rapida y eficiente.
 
@@ -117,7 +122,44 @@ Como podemos observar por la siguiente comparativa, los tiempos de cloud fueron 
 
 ![grafica1 4Cloud](https://user-images.githubusercontent.com/108592635/203200214-4a6b31bc-12dc-4885-b078-179f2f0ce216.JPG)
 
+Para comparar tiempos de ejecuccion de utilizaron tambien los datos obtenidos por mi compañero [Anthony](https://github.com/anthonyibrail/Multiprocesadores/wiki) para checar sus tiempos de respuesta y poder compararlos con mi PC y mi maquina virtual.
+
+Sus resultados son los siguientes:
+<html>
+<body>
+<!--StartFragment-->
+
+Threads | Tiempo (segundos) Máquina Virtual | Tiempo (segundos) Mi PC
+-- | -- | --
+1 | 32.29 | 8.32
+2 | 25.72 | 21.24
+3 | 24.32 | 21.04
+4 | 26.22 | 22.29
+5 | 26.46 | 19.84
+10 | 18.26 | 16.77
+20 | 19.07 | 10.96
+50 | 16.77 | 6.34
+75 | 16.39 | 5.47
+100 | 16.57 | 5.1
+125 | 16.44 | 4.64
+150 | 16.52 | 4.81
+175 | 16.63 | 4.09
+200 | 16.45 | 4.54
+225 | 16.6 | 4.23
+250 | 16.64 | 4.25
+275 | 16.46 | 3.93
+300 | 16.58 | 4.1
+
+<!--EndFragment-->
+</body>
+</html>
+
+![TiempoAnthony1 4](https://user-images.githubusercontent.com/108592635/203220575-85bbe7c6-b4f0-4829-9304-7c5471fc031c.png)
+
+
 En conclusión los resultados obtenidos fueron muy favorables y nos permiten observar como se comporta nuestro procesador y el utilizado por el servicio de la nube al ser utilizado por una cantidad mayor de hilos, entre mayor sea la cantidad de hilos utilizados el menor tiempo de respuesta que obtendremos de nuestro procesador de la computadora personal, mientras que en el servicio de la nube a partir de baja cantidad de threads obtenemos valores estables para el tiempo de respuesta del procesador utilizado.
+
+Tambien es importante mencionar los tiempos obtenidos por nuestro compañero Anthony en sus tiempos de ejecuccion. Como podemos observar sus tiempos de ejecuccion son muy altos en relacion con la maquina virtual y la maquina personal que yo estoy ocupando. Lo que esto demuestra que cada procesador tiene una cantidad de threads optimos y cada procesador a pesar de ser tener las mismas caracteristicas se pueden obtener tiempos muy diferentes.
 
 ## Actividad 1.5
 Para esta actividad se va a recurrir a los hilos con diferente destino de uso de recursos, en un código se usará la RAM, en otro el Disco Duro y éstos dos ultimos se compararán con la caché para medir tiempos y ver cuál sería el más tardado. Y de esta forma poder saber que proceso tarda mas, como hipotesis se formulo que el tiempo mas tardado seria el de Disco duro debido a la escritura de los datos a este.
@@ -156,6 +198,66 @@ A continuacion se muestra una tabla comparativa entre el servicio de cloud y la 
 Como podemos observar en esta prueba si tuvimos resultados totalmente diferentes a los de cache y RAM en donde a medida que incrementábamos el número de pasos podíamos apreciar un incremento masivo en el tiempo de respuesta de nuestra computadora y el servicio de la nube, y claro es obvio en primera esto debido que el programa esta mandando a escribir no solo 1 sino 6 archivos diferentes a nuestro disco duro con una cantidad de datos de manera masiva. Si bien es cierto que el numero de threads utilizado fue pequeño y esto se podría modificar para hacerlo más rápido nos da una idea clara de lo que está pasando aquí.
 
 En conclusión los resultados obtenidos fueron muy favorables y nos permiten observar como se comporta nuestro procesador y el de cloud computing al ser sometido a diferentes procesos, ya sea a la memoria RAM, cache o la lecto-Escritura del disco duro. Y gracias a esto se pudo comprender de mejor manera como es que trabajan estos datos y como es posible que las maquinas virtuales creadas a partir de un servidor puedan ser tan eficientes al manejar una cantidad extrema de datos.
+
+Ahora pasaremos a comprobar los resultados obtenidos por mi compañero [Anthony](https://github.com/anthonyibrail/Multiprocesadores/wiki) de igual manera en su tiempo de ejecuccion que serian los siguientes:
+Para cache:
+<html>
+<body>
+<!--StartFragment-->
+
+Concepto | Máquina Virtual | Mi PC
+-- | -- | --
+Tiempo (segundos) Caché | 0.001126 | 0.002
+
+<!--EndFragment-->
+</body>
+</html>
+Memoria RAM:
+<html>
+<body>
+<!--StartFragment-->
+
+Concepto | Máquina Virtual | Mi PC
+-- | -- | --
+Tiempo (segundos) RAM | 0.007472 | 0.012
+
+<!--EndFragment-->
+</body>
+</html>
+Disco Duro:
+<html>
+<body>
+<!--StartFragment-->
+
+Concepto | Máquina Virtual | Mi PC
+-- | -- | --
+Tiempo (segundos) Disco duro | 0.318341 | 0.33
+
+<!--EndFragment-->
+</body>
+</html>
+y Para las operaciones matematicas
+<html>
+<body>
+<!--StartFragment-->
+
+Función matemática | Máquina Virtual | Mi PC
+-- | -- | --
+Potencia^2 | 0.318341s | 0.330s
+Exponencial | 0.309918s | 0.331s
+Seno | 0.312136s | 0.315s
+Coseno | 0.312169s | 0.327s
+Tangente | 0.317564s | 0.325s
+Arcoseno | 0.312642s | 0.321s
+Arcocoseno | 0.232288s | 0.331s
+Arcotangente | 0.314400s | 0.316s
+Raíz Cuadrada | 0.220334s | 0.325s
+
+<!--EndFragment-->
+</body>
+</html>
+
+Con estos tiempos podemos observar que el tiempo de respuesta de ejecuccion para la computadora de mi compañero son muy favorables, ya que en algunos tiempos su computadora corrio en un menor tiempo de ejecuccion los programas solicitados, pero en otros como el disco duro y cache mi computadora tuvo tiempos menores, lo que esto nos demuestra como comente con anterioridad es que cada procesador es diferente y tiene tiempos de ejecuccion diferentes a los mostrados para mi computadora y mi maquina virtual. Por lo cual observamos que estos codigos se pueden correr en diferentes instancias y cada uno nos dara un tiempo de ejecuccion diferente.
 
 ## Actividad 2.1
 Para esta actividada se recurrira a la libreria OpenMP para poder hacer el procesamiento de imagenes en formato bmp.
@@ -240,4 +342,7 @@ Como se puede observar los resultados obtenidos fueron muy satisfactorios, y com
 Como conclusion para este proyecto final, este proyecto final me ayudo mucho a comprender todos los elementos utilizados durante el curso de multiprocesadores, con este proyecto final utilizamos el servicio de maquina virtual en la nube con google lo cual nos permitio correr los programas en la nube sin utilizar nuestro sistema operativo convencional, si bien es cierto que a pesar de tener windows instalado en mi maquina personal , debido a que se utilizo un WSL de linux para correr los programas los resultados no fueron significativamente diferentes, pero lo que si es cierto es que si hubo un cambio en relacion al tiempo de ejecuccion. Los procesadores en la maquina virtual no cuentan con otros programas que corran en segundo plano si no que estos son utilizados especificamente para la accion nesecaria que estemos ejectuando en ese momento. 
 
 Por lo tanto este proyecto final me ayudo mucho y disfrute realizando este proyecto final con el fin de saber utilizar asi como tambien de configurar una maquina virtual para un trabajo en especifico aunque en ocasiones lo he ocupado para realizar otros proyectos, esto me abrio mucho los ojos sobres como una maquina virtual en la nube puede serme de utilidad en el mundo laboral.
+
+
+
 
